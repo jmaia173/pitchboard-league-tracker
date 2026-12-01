@@ -31,6 +31,11 @@ export default function Header() {
             ))}
             {isAuthenticated ? (
               <>
+                <li>
+                  <NavLink to="/dashboard" className={navClass}>
+                    Dashboard
+                  </NavLink>
+                </li>
                 <li className="nav-user">{user.name}</li>
                 <li>
                   <button type="button" className="btn" onClick={logout}>
