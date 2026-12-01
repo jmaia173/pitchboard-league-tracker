@@ -7,5 +7,12 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './src/tests/setup.js',
     css: false,
+    coverage: {
+      provider: 'v8',
+      // Count every source file, even ones no test imports.
+      include: ['src/**/*.{js,jsx}'],
+      exclude: ['src/tests/**', 'src/main.jsx'],
+      reporter: ['text', 'html'],
+    },
   },
 })
