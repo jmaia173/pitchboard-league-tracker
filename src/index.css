@@ -156,3 +156,20 @@ img { max-width: 100%; height: auto; }
 .nav-user { display: inline-block; padding: 0.6rem 0.5rem; color: #fff; font-weight: 600; }
 .nav-list .btn { min-height: 44px; padding: 0.5rem 0.75rem; background: transparent; color: #cfd2ff; border: 1px solid #cfd2ff; }
 .nav-list .btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+/* Game reports */
+.form-field select,
+.form-field textarea {
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  background: #fff;
+}
+.form-field textarea { resize: vertical; }
+.report-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.report-actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.badge { padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; text-transform: capitalize; }
+.badge-pending { background: #fef3c7; color: #92400e; }
+.badge-approved { background: #dcfce7; color: #166534; }
+.badge-rejected { background: #fee2e2; color: #991b1b; }

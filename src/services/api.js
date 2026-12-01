@@ -13,7 +13,8 @@ async function request(path, { method = 'GET', body, token } = {}) {
 
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));
-    throw new Error(data.error || `Request failed (${res.status})`);
+    // Validation errors carry a human-readable "details" message.
+    throw new Error(data.details || data.error || `Request failed (${res.status})`);
   }
   return res.json();
 }
@@ -31,3 +32,12 @@ export const loginUser = (email, password) =>
   request('/auth/login', { method: 'POST', body: { email, password } });
 export const logoutUser = (token) =>
   request('/auth/logout', { method: 'POST', token });
+
+// Game reports (coach submits, admin reviews)
+export const submitReport = (token, payload) =>
+  request('/reports', { method: 'POST', body: payload, token });
+export const getReports = (token) => request('/reports', { token });
+export const approveReport = (token, id) =>
+  request(`/reports/${id}/approve`, { method: 'PUT', token });
+export const rejectReport = (token, id) =>
+  request(`/reports/${id}/reject`, { method: 'PUT', token });
