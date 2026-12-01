@@ -4,6 +4,9 @@ async function request(path, { method = 'GET', body, token } = {}) {
   const headers = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (token) headers.Authorization = `Bearer ${token}`;
+  // CSRF defense: the API rejects writes without this custom header,
+  // and custom headers force a CORS preflight that only our origin passes.
+  if (method !== 'GET') headers['X-Requested-With'] = 'pitchboard';
 
   const res = await fetch(`${BASE_URL}${path}`, {
     method,

@@ -1,7 +1,19 @@
 import PropTypes from 'prop-types';
 
+// Badge URLs come from a third-party API, so only allow https:// images.
+// This blocks javascript:, data: and other unexpected schemes.
+function safeImageUrl(value) {
+  if (typeof value !== 'string') return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function ExploreCard({ team }) {
-  const badge = team.strBadge || team.strTeamBadge;
+  const badge = safeImageUrl(team.strBadge || team.strTeamBadge);
 
   return (
     <article className="card explore-card">
