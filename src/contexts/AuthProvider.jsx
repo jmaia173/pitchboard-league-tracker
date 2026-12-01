@@ -10,6 +10,8 @@ import {
 import { getTokenExpiry, isTokenExpired } from '../utils/token';
 
 const EMPTY_SESSION = { token: null, user: null };
+// setTimeout cannot wait longer than this (about 24.8 days).
+const MAX_TIMEOUT_MS = 2 ** 31 - 1;
 
 // Restore a saved session on page load, discarding it if the token expired.
 function restoreSession() {
@@ -28,13 +30,31 @@ export function AuthProvider({ children }) {
   // Auto-logout at the moment the token expires.
   useEffect(() => {
     if (!session.token) return undefined;
-    const delay = Math.max(getTokenExpiry(session.token) - Date.now(), 0);
-    const timerId = setTimeout(() => {
+
+    const expireSession = () => {
       clearSession();
       setSession(EMPTY_SESSION);
       setSessionExpired(true);
-    }, delay);
-    return () => clearTimeout(timerId);
+    };
+
+    // An unreadable expiry counts as already expired (delay 0).
+    const expiry = getTokenExpiry(session.token) ?? 0;
+    const delay = Math.min(Math.max(expiry - Date.now(), 0), MAX_TIMEOUT_MS);
+    const timerId = setTimeout(expireSession, delay);
+
+    // Timers can fire late while a laptop sleeps or a tab is in the background,
+    // so re-check the expiry when the tab becomes visible again.
+    const checkOnVisible = () => {
+      if (document.visibilityState === 'visible' && isTokenExpired(session.token)) {
+        expireSession();
+      }
+    };
+    document.addEventListener('visibilitychange', checkOnVisible);
+
+    return () => {
+      clearTimeout(timerId);
+      document.removeEventListener('visibilitychange', checkOnVisible);
+    };
   }, [session.token]);
 
   const login = useCallback(async (email, password) => {

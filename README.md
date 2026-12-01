@@ -156,3 +156,23 @@ Deployed on Vercel from the `main` branch, with automatic deploys on every push.
 - Real-time updates
 - Improved persistence and security
 - More test coverage
+
+## Token storage and security notes
+
+**Where the JWT lives:** `sessionStorage` (keys `pitchboard-token` and `pitchboard-user`).
+
+| Option | Survives tab close | Readable by JS (XSS risk) | Sent automatically (CSRF risk) |
+| --- | --- | --- | --- |
+| `sessionStorage` (used) | No | Yes | No |
+| `localStorage` | Yes | Yes | No |
+| httpOnly cookie | Yes | No | Yes (needs CSRF tokens, SameSite) |
+
+**Why sessionStorage:** the token is cleared when the tab closes and is not shared across tabs, so a forgotten logged-in session does not linger. The trade-off is that any XSS bug could read it, unlike an httpOnly cookie. An httpOnly cookie would be stronger against XSS but needs a same-site backend and full CSRF tokens, which the separate Vercel and Render domains make impractical for this project.
+
+**Mitigations:** React escapes all rendered text; no `dangerouslySetInnerHTML`, `innerHTML` or `eval` is used; badge image URLs must be `https://`; names reject `<` and `>`; tokens expire after 24 hours and the UI logs out at expiry (also re-checked when the tab regains focus); storage access is wrapped in try/catch.
+
+**CSRF:** auth uses an `Authorization: Bearer` header, which browsers never attach automatically, so classic CSRF does not apply. As defense in depth, the API rejects every non-GET request without an `X-Requested-With: pitchboard` header. Custom headers force a CORS preflight, and CORS only allows the localhost dev origin and the production Vercel URL. A per-session random CSRF token was deliberately not added: without cookies or server-side session state, the server could not verify it.
+
+**Notes field:** report notes are free text and are not stripped of `<` or `>`; they are always rendered as escaped text.
+
+**Client-side role checks** (hiding forms, `ProtectedRoute`) are for UX only. The API enforces roles on every request.
