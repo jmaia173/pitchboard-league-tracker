@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types';
+
 export default function Loading({ message = 'Loading...' }) {
   return (
     <div className="status" role="status">
@@ -6,3 +8,7 @@ export default function Loading({ message = 'Loading...' }) {
     </div>
   );
 }
+
+Loading.propTypes = {
+  message: PropTypes.string,
+};

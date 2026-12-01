@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import { formatDate, isPlayed } from '../utils/games';
 
@@ -18,3 +19,22 @@ export default function GameCard({ game }) {
     </article>
   );
 }
+
+const teamRef = PropTypes.shape({
+  id: PropTypes.number,
+  name: PropTypes.string.isRequired,
+});
+
+GameCard.propTypes = {
+  game: PropTypes.shape({
+    id: PropTypes.number,
+    date: PropTypes.string.isRequired,
+    location: PropTypes.string,
+    homeScore: PropTypes.number,
+    awayScore: PropTypes.number,
+    homeTeamId: PropTypes.number.isRequired,
+    awayTeamId: PropTypes.number.isRequired,
+    homeTeam: teamRef.isRequired,
+    awayTeam: teamRef.isRequired,
+  }).isRequired,
+};

@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types';
+
 export default function ExploreCard({ team }) {
   const badge = team.strBadge || team.strTeamBadge;
 
@@ -20,3 +22,14 @@ export default function ExploreCard({ team }) {
     </article>
   );
 }
+
+ExploreCard.propTypes = {
+  team: PropTypes.shape({
+    strTeam: PropTypes.string.isRequired,
+    strBadge: PropTypes.string,
+    strTeamBadge: PropTypes.string,
+    strLeague: PropTypes.string,
+    strCountry: PropTypes.string,
+    strStadium: PropTypes.string,
+  }).isRequired,
+};

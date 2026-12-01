@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import FollowButton from './FollowButton';
 
@@ -16,3 +17,13 @@ export default function TeamCard({ team, record, playerCount }) {
     </article>
   );
 }
+
+TeamCard.propTypes = {
+  team: PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    name: PropTypes.string.isRequired,
+    homeLocation: PropTypes.string,
+  }).isRequired,
+  record: PropTypes.shape({ points: PropTypes.number }),
+  playerCount: PropTypes.number.isRequired,
+};

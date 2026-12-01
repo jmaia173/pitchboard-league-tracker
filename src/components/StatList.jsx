@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types';
+
 export default function StatList({ title, players, statKey, emptyText }) {
   return (
     <section className="card">
@@ -22,3 +24,16 @@ export default function StatList({ title, players, statKey, emptyText }) {
     </section>
   );
 }
+
+StatList.propTypes = {
+  title: PropTypes.string.isRequired,
+  players: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.number.isRequired,
+      name: PropTypes.string.isRequired,
+      team: PropTypes.shape({ name: PropTypes.string }),
+    })
+  ).isRequired,
+  statKey: PropTypes.string.isRequired,
+  emptyText: PropTypes.string.isRequired,
+};

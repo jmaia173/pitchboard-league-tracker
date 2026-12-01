@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { useFollow } from '../contexts/useFollow';
 
 export default function FollowButton({ teamId, teamName }) {
@@ -16,3 +17,8 @@ export default function FollowButton({ teamId, teamName }) {
     </button>
   );
 }
+
+FollowButton.propTypes = {
+  teamId: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
+  teamName: PropTypes.string.isRequired,
+};

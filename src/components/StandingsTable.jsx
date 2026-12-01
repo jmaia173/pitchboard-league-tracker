@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 
 export default function StandingsTable({ rows }) {
@@ -39,3 +40,18 @@ export default function StandingsTable({ rows }) {
     </div>
   );
 }
+
+StandingsTable.propTypes = {
+  rows: PropTypes.arrayOf(
+    PropTypes.shape({
+      teamId: PropTypes.number.isRequired,
+      name: PropTypes.string.isRequired,
+      played: PropTypes.number.isRequired,
+      won: PropTypes.number.isRequired,
+      drawn: PropTypes.number.isRequired,
+      lost: PropTypes.number.isRequired,
+      goalDiff: PropTypes.number.isRequired,
+      points: PropTypes.number.isRequired,
+    })
+  ).isRequired,
+};
